@@ -11,6 +11,9 @@ Select-String -Path .\console.log -Pattern 'OHA_DIAG\|','Script Runtime Error','
 ```
 Upload oha-diagnostics.txt. If errors span multiple lines, retain relevant surrounding console lines after removing personal information.
 
+## v0.0.3 changes
+Bot output passes through the upstream print suppression for the diagnostic prefix; samples can originate from ability or laning callbacks. BOT_READY identifies the first sampled callback. TIMER_ERROR includes timer name and error. Verify BOT_READY and BOT entries for all ten heroes, as well as START/HERO/SETTINGS, before a full match. Engine errors may still lack a traceback. Original default difficulty remains 2.
+
 ## Record format
 All records start OHA_DIAG|0.0.1. Missing values use "-".
 - START: time, baseline, difficulty, ally scale.

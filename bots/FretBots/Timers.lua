@@ -21,6 +21,15 @@ function Timers:start()
 	ent:SetThink("Think", self, "timers", TIMERS_THINK)
 end
 
+function Timers:DiagnosticTrace(msg)
+    local message = tostring(msg)
+    if debug and type(debug.traceback) == 'function' then
+        local ok, trace = pcall(debug.traceback)
+        if ok then return message .. '\n' .. trace end
+    end
+    return message
+end
+
 function Timers:Think()
 	--if GameRules:State_Get() >= DOTA_GAMERULES_STATE_POST_GAME then
 		--return
@@ -60,11 +69,11 @@ function Timers:Think()
 			local status, nextCall
 			if v.context then
 				status, nextCall = xpcall(function() return v.callback(v.context, v) end, function (msg)
-																		return msg..'\n'..debug.traceback()..'\n'
+																		return Timers:DiagnosticTrace(msg)
 																	end)
 			else
 				status, nextCall = xpcall(function() return v.callback(v) end, function (msg)
-																		return msg..'\n'..debug.traceback()..'\n'
+																		return Timers:DiagnosticTrace(msg)
 																	end)
 			end
 
@@ -98,7 +107,11 @@ function Timers:Think()
 end
 
 function Timers:HandleEventError(name, event, err)
-	print(err)
+    if Debug and Debug.DiagnosticPrint then
+        Debug:DiagnosticPrint('OHA_DIAG|0.0.1|TIMER_ERROR|'..tostring(event)..'|'..tostring(err):gsub('[|\r\n]', '_'))
+    else
+        print(err)
+    end
 
 	-- Ensure we have data
 	name = tostring(name or 'unknown')

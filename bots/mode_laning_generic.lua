@@ -1,3 +1,4 @@
+local MatchDiagnostics = require(GetScriptDirectory()..'/FunLib/match_diagnostics')
 local Utils = require( GetScriptDirectory()..'/FunLib/utils')
 local J = require( GetScriptDirectory()..'/FunLib/jmz_func')
 
@@ -29,7 +30,7 @@ local isChangePosMessageDone     = false
 
 if Utils.BuggyHeroesDueToValveTooLazy[botName] then local_mode_laning_generic = dofile( GetScriptDirectory().."/FunLib/override_generic/mode_laning_generic" ) end
 
-function GetDesire()
+local function OriginalGetDesire()
 	PickOneAnnouncer()
 	AnnounceMessages()
 
@@ -119,6 +120,12 @@ function GetDesire()
 
 	J.Utils.GameStates.passiveLaningTime = true
 	return 0.01
+end
+
+function GetDesire()
+    MatchDiagnostics.Sample(bot, J.GetPosition, 'laning')
+    local desire = OriginalGetDesire()
+    return MatchDiagnostics.Score(bot, 'laning', desire)
 end
 
 function GetFurthestEnemyAttackRange(enemyList)

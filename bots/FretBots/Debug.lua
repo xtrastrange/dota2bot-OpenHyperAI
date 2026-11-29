@@ -11,6 +11,11 @@ function Debug:DiagnosticPrint(message)
     orig_print(message)
 end
 function print(...)
+    local first = select(1, ...)
+    if type(first) == 'string' and first:sub(1, 9) == 'OHA_DIAG|' then
+        orig_print(...)
+        return
+    end
 	if not isDebug then return end
 	local args = {...}
 	for i, v in ipairs(args) do

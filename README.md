@@ -2,7 +2,7 @@
 
 **Based on Open Hyper AI (OHA)** by Mingyou Xia (forest0xia). This independent fork adds edd's own flavour of strategic, adaptive and human-like gameplay while retaining Open Hyper AI's combat intelligence and FretBots.
 
-Current fork release: **v0.0.2** (baseline diagnostics and separate Windows installation; no intentional gameplay changes).
+Current fork release: **v0.0.3** (diagnostic output fixes; no intentional gameplay changes).
 
 [Original Open Hyper AI](https://github.com/forest0xia/dota2bot-OpenHyperAI) | [Original Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3246316298) | [Windows installation](docs/EDD_INSTALL.md)
 

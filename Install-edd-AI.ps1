@@ -1,4 +1,4 @@
-# edd's AI v0.0.2 - Windows PowerShell 5.1+
+# edd's AI v0.0.3 - Windows PowerShell 5.1+
 # Original directories (including symbolic links) are moved, never deleted.
 $ErrorActionPreference = 'Stop'
 $source = Join-Path $PSScriptRoot 'bots'
@@ -37,7 +37,7 @@ function Stage([string]$from,[string]$to) {
 }
 try {
     if (Get-Process -Name dota2 -ErrorAction SilentlyContinue) { throw 'Close Dota 2 completely before using this installer.' }
-    $default = 'C:\Program Files (x86)\Steam\steamapps\common\dota 2 beta'
+    $default = 'E:\SteamLibrary\steamapps\common\dota 2 beta'
     $path=Read-Host "Dota 2 installation folder (Enter for $default)"
     if ([string]::IsNullOrWhiteSpace($path)) { $path=$default }
     $path=$path.Trim().Trim('"')

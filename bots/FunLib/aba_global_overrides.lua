@@ -72,6 +72,11 @@ end
 -- Override the print function
 local orig_print = print
 function print(...)
+    local first = select(1, ...)
+    if type(first) == 'string' and first:sub(1, 9) == 'OHA_DIAG|' then
+        orig_print(...)
+        return
+    end
     if not Utils.DebugMode then return end
 
     local args = {...}
