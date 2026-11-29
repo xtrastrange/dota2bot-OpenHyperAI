@@ -1,9 +1,9 @@
 --[[
-This is a place for you to customize the Open Hyper AI bots.
+This is a place for you to customize edd's AI bots (based on Open Hyper AI).
 
 1. When modiftying this file, be VERY careful to the spelling, punctuation and variable names - it's very easy to cause 
    syntax errors and mess up the entire logic for all bots, and could be hard for you to debug.
-2. In the case you saw the bots having some random names or picks (heroes not what you have set or without "OHA" name suffix), 
+2. In the case you saw the bots having some random names or picks (heroes not what you have set or without ".edd" name suffix), 
    that means you had made some mistakes/errors while modifying this file. 
 3. In any case this file got messed up and caused the bots to malfunction, you can try to restore the file. Either you have a 
    copy to replace, or resubscribe the script, or download from github.

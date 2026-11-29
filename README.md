@@ -1,12 +1,10 @@
-# Open Hyper AI (OHA) - Dota 2 Bot Scripts
+# edd's AI — Dota 2 Bot Scripts
 
-**The most feature-rich custom bot script for Dota 2.** Play against bots that actually fight, farm, push, and use items intelligently.
+**Based on Open Hyper AI (OHA)** by Mingyou Xia (forest0xia). This independent fork adds edd's own flavour of strategic, adaptive and human-like gameplay while retaining Open Hyper AI's combat intelligence and FretBots.
 
-> **To play:** Create a **Custom Lobby** and select **Local Host** as the server location. Bots should have names ending with **".OHA"** when installed correctly.
+Current fork release: **v0.0.2** (baseline diagnostics and separate Windows installation; no intentional gameplay changes).
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3246316298) | [GitHub](https://github.com/forest0xia/dota2bot-OpenHyperAI) | [Feature Requests](https://github.com/forest0xia/dota2bot-OpenHyperAI/issues?q=is%3Aissue+is%3Aopen+%5BFeature+request%5D)
-
-![Screenshot](asset/images/steam-profile-screenshot.jpg)
+[Original Open Hyper AI](https://github.com/forest0xia/dota2bot-OpenHyperAI) | [Original Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3246316298) | [Windows installation](docs/EDD_INSTALL.md)
 
 ---
 
@@ -25,11 +23,9 @@
 
 ## Quick Start
 
-1. Subscribe on [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3246316298)
-2. Create a **Custom Lobby** with **Local Host** server
-3. Start the game - bots auto-pick and play
+On Windows, use `Install-edd-AI.cmd` from an extracted release ZIP. It preserves your existing Open Hyper AI files and can switch between the original and edd's AI. See [installation instructions](docs/EDD_INSTALL.md).
 
-For **FretBots mode** (harder bots, neutral items, chatbot): [Manual installation guide](https://github.com/forest0xia/dota2bot-OpenHyperAI/discussions/68)
+Choose Local Host and Local Dev Script in a custom lobby. Enable FretBots as usual. Default generated bot names end in `.edd`.
 
 ---
 
@@ -158,7 +154,8 @@ root: <Steam/steamapps/common/dota 2 beta/game/dota/scripts/vscripts>
 
 ## Contribute
 
-- Contributions welcome on [GitHub](https://github.com/forest0xia/dota2bot-OpenHyperAI)
+- Contributions to this fork: [edd's AI development](https://github.com/xtrastrange/dota2bot-OpenHyperAI/tree/development)
+- Upstream contributions: [Open Hyper AI](https://github.com/forest0xia/dota2bot-OpenHyperAI)
 - Custom item/skill builds don't need PRs - just tweak locally
 - Future development is in **TypeScript** for better maintainability
 - [Open feature requests](https://github.com/forest0xia/dota2bot-OpenHyperAI/issues?q=is%3Aissue+is%3Aopen+%5BFeature+request%5D)
@@ -191,18 +188,22 @@ root: <Steam/steamapps/common/dota 2 beta/game/dota/scripts/vscripts>
 
 ---
 
-## Support
+## Support the original Open Hyper AI project
 
-- Contribute on GitHub
-- Or [buy me a coffee](https://github.com/forest0xia/dota2bot-OpenHyperAI/discussions/74)
+- Contribute to the upstream repository
+- Or [support the original author](https://github.com/forest0xia/dota2bot-OpenHyperAI/discussions/74)
 
 ---
 
 ## Credits
 
+Special thanks to **Open Hyper AI**, created by **Mingyou Xia (forest0xia)**, and all of its contributors. edd's AI is a derivative of their work, not an official upstream release. All original copyright and licence notices are retained.
+
+Original Open Hyper AI credits (preserved):
+
 Built on top of Valve's default bots + contributions from many talented authors:
 
-- New Beginner AI ([dota2jmz@163.com](mailto:dota2jmz@163.com))
+- New Beginner AI (dota2jmz / Jue Ming Zi)
 - Tinkering About ([ryndrb](https://github.com/ryndrb/dota2bot))
 - Ranked Matchmaking AI ([adamqqq](https://github.com/adamqqqplay/dota2ai))
 - fretbots ([fretmute](https://github.com/fretmute/fretbots))
