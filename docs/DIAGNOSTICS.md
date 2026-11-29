@@ -14,6 +14,13 @@ Upload oha-diagnostics.txt. If errors span multiple lines, retain relevant surro
 ## v0.0.3 changes
 Bot output passes through the upstream print suppression for the diagnostic prefix; samples can originate from ability or laning callbacks. BOT_READY identifies the first sampled callback. TIMER_ERROR includes timer name and error. Verify BOT_READY and BOT entries for all ten heroes, as well as START/HERO/SETTINGS, before a full match. Engine errors may still lack a traceback. Original default difficulty remains 2.
 
+## v0.0.4 changes
+- Verified 5v5 bot-only rosters use allyScale=1 with no ally team. Human matches retain the original voting and scaling path. Difficulty remains the original default 2 unless changed by existing mechanisms.
+- SYMMETRIC_SCALE|1|verified_5v5 records positive roster verification. SETTINGS must show difficulty 2, difficultyScale 0.7, allyScale 1 and allyScaleTeam "-" for an unmodified default baseline. If verification is missing, do not treat the match as a symmetric baseline.
+- HTTP_ERROR records unavailable requests, failed setup, malformed responses and HTTP errors. Existing successful response callbacks (including difficulty eligibility checks) remain active. An HTTP_ERROR alone does not establish that gameplay failed.
+- Installer selection now starts the selected operation without a second YES prompt; original backup/restore safeguards remain.
+- Runtime verification is pending. No combat or strategic decision code changed.
+
 ## Record format
 All records start OHA_DIAG|0.0.1. Missing values use "-".
 - START: time, baseline, difficulty, ally scale.

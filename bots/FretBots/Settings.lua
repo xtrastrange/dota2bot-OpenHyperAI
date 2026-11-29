@@ -267,6 +267,27 @@ function Settings:DifficultySelectTimer()
 	return 1
 end
 
+-- Only a confirmed standard 5v5 bot roster receives symmetric ally scaling.
+local function IsSpectatorOnly5v5()
+    local ok, result = pcall(function()
+        local botSteamID = PlayerResource:GetSteamID(100)
+        if botSteamID == nil then return false end
+        local seen = {}
+        for team = DOTA_TEAM_GOODGUYS, DOTA_TEAM_BADGUYS do
+            if PlayerResource:GetPlayerCountForTeam(team) ~= 5 then return false end
+            for i = 0, 4 do
+                local id = PlayerResource:GetNthPlayerIDOnTeam(team, i)
+                if type(id) ~= "number" or id < 0 or seen[id] then return false end
+                if PlayerResource:GetTeam(id) ~= team then return false end
+                if PlayerResource:GetSteamID(id) ~= botSteamID then return false end
+                seen[id] = true
+            end
+        end
+        return true
+    end)
+    return ok and result == true
+end
+
 -- Determine winner of voting and applies settings (or applies default difficulty)
 function Settings:ApplyVoteSettings()
 	if isVoteForAllyScale then
@@ -312,6 +333,15 @@ function Settings:ApplyVoteSettings()
 	Utilities:Print(msg, MSG_GOOD)
 	Settings:Initialize(difficulty)
 	Settings.difficulty = difficulty
+
+	-- No human teammates exist in a verified spectator-only match.
+	if IsSpectatorOnly5v5() then
+		Settings.allyScale = 1
+		Settings.allyScaleTeam = nil
+		Debug:DiagnosticPrint('OHA_DIAG|0.0.1|SYMMETRIC_SCALE|1|verified_5v5')
+		Chat:SendHttpRequest('start', Utilities:GetPInfo(), StartCallback)
+		return
+	end
 
 	-- Vote again for ally bot difficulty scale.
 	if Customize.Fretbots.Allow_To_Vote and IsTimeToVoteForAllyBonusScale() then

@@ -1,4 +1,4 @@
-# edd's AI v0.0.3 - Windows PowerShell 5.1+
+# edd's AI v0.0.4 - Windows PowerShell 5.1+
 # Original directories (including symbolic links) are moved, never deleted.
 $ErrorActionPreference = 'Stop'
 $source = Join-Path $PSScriptRoot 'bots'
@@ -73,8 +73,6 @@ try {
     if ($choice -eq '3') { return }
     if ($choice -notin @('1','2')) { throw 'Invalid option.' }
     if ($choice -eq '2' -and -not $active) { Write-Host 'Nothing to restore.'; return }
-    $confirm=Read-Host 'Type YES to proceed'
-    if ($confirm -cne 'YES') { Write-Host 'Cancelled.'; return }
     $work=Join-Path $store ([DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fff')+'-'+[Guid]::NewGuid().ToString('N').Substring(0,8))
     New-Item -ItemType Directory -Path $work | Out-Null
     $moves=New-Object 'System.Collections.Generic.List[hashtable]'

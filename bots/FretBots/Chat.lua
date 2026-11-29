@@ -25,37 +25,60 @@ function Chat:SendMessageToBackend(inputText, playerInfo)
     Chat:SendHttpRequest('chat', inputData)
 end
 
+local function ReportHttpFailure(api, reason)
+    local line = 'OHA_DIAG|0.0.1|HTTP_ERROR|' .. tostring(api) .. '|' .. tostring(reason)
+    if Debug and Debug.DiagnosticPrint then
+        Debug:DiagnosticPrint(line)
+    else
+        print(line)
+    end
+end
+
 function Chat:SendHttpRequest(api, inputData, callback)
-    local jsonString = json.encode(inputData)
-
-    -- local request = CreateHTTPRequest("POST", "http://127.0.0.1:5000/"..api)
-    local request = CreateHTTPRequest("POST", "https://chatgpt-with-dota2bot.onrender.com/"..api)
-    request:SetHTTPRequestHeaderValue("Content-Type", "application/json")
-    request:SetHTTPRequestRawPostBody("application/json", jsonString)
-    request:SetHTTPRequestHeaderValue("Authorization", API_KEY)
-
-    request:Send(function(response)
-        local res = response.Body
-
-        if response.StatusCode == 200 then
-            local success, resJsonObj = pcall(function() return json.decode(res) end)
-            if success and resJsonObj and resJsonObj.error then
-                Chat:HandleFailMessage(tostring(resJsonObj.message), false)
-            else
-                if callback then callback(resJsonObj)
-                else
-                    Chat:HandleResponseMessage(jsonString, res)
-                end
-            end
-        else
-            local success, resJsonObj = pcall(function() return json.decode(res) end)
-            if success and resJsonObj and resJsonObj.error then
-                Chat:HandleFailMessage(tostring(resJsonObj.error), false)
-            else
-                Chat:HandleFailMessage(Localization.Get("fret_req_error_msg"), false)
-            end
+    local ok, err = pcall(function()
+        local jsonString = json.encode(inputData)
+        local request = CreateHTTPRequest("POST", "https://chatgpt-with-dota2bot.onrender.com/"..api)
+        if not request then
+            ReportHttpFailure(api, 'request_unavailable')
+            return
         end
+        request:SetHTTPRequestHeaderValue("Content-Type", "application/json")
+        request:SetHTTPRequestRawPostBody("application/json", jsonString)
+        request:SetHTTPRequestHeaderValue("Authorization", API_KEY)
+
+        request:Send(function(response)
+            local responseOK = pcall(function()
+                if not response or type(response.Body) ~= "string" then
+                    ReportHttpFailure(api, 'invalid_response')
+                    return
+                end
+                local res = response.Body
+                local success, resJsonObj = pcall(function() return json.decode(res) end)
+                if response.StatusCode == 200 then
+                    if success and type(resJsonObj) == "table" and resJsonObj.error then
+                        Chat:HandleFailMessage(tostring(resJsonObj.message), false)
+                    elseif callback then
+                        if success and type(resJsonObj) == "table" then
+                            callback(resJsonObj)
+                        else
+                            ReportHttpFailure(api, 'invalid_callback_payload')
+                        end
+                    else
+                        Chat:HandleResponseMessage(jsonString, res)
+                    end
+                else
+                    ReportHttpFailure(api, 'http_status_'..tostring(response.StatusCode))
+                    if success and type(resJsonObj) == "table" and resJsonObj.error then
+                        Chat:HandleFailMessage(tostring(resJsonObj.error), false)
+                    else
+                        Chat:HandleFailMessage(Localization.Get("fret_req_error_msg"), false)
+                    end
+                end
+            end)
+            if not responseOK then ReportHttpFailure(api, 'response_handler_failed') end
+        end)
     end)
+    if not ok then ReportHttpFailure(api, 'request_setup_failed') end
 end
 
 function Chat.StartCallback(resJsonObj)
