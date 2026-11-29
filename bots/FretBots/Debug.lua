@@ -7,6 +7,9 @@ if Debug == nil then
 end
 
 local orig_print = print
+function Debug:DiagnosticPrint(message)
+    orig_print(message)
+end
 function print(...)
 	if not isDebug then return end
 	local args = {...}

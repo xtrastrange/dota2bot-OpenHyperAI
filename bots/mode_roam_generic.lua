@@ -1,3 +1,4 @@
+local MatchDiagnostics = require(GetScriptDirectory()..'/FunLib/match_diagnostics')
 local J = require( GetScriptDirectory()..'/FunLib/jmz_func')
 local Customize = require( GetScriptDirectory()..'/Customize/general' )
 
@@ -53,6 +54,7 @@ function GetDesire()
 	-- local cachedVar = J.Utils.GetCachedVars(cacheKey, 0.5 * (1 + Customize.ThinkLess))
 	-- if DotaTime() > 30 and cachedVar ~= nil then return cachedVar end
 	local res = GetDesireHelper()
+    MatchDiagnostics.Score(bot, 'roam', res)
 	-- J.Utils.SetCachedVars(cacheKey, res)
 	return res
 end
@@ -1012,7 +1014,7 @@ function CheckLaneToGank(botPosition)
 
 	-- Don't gank if enemies are already near us (we're in a fight)
 	if #J.GetEnemiesNearLoc(bot:GetLocation(), 800) > 0 then
-		return BOT_MODE_DESIRE_NONE
+		return MatchDiagnostics.Score(bot, 'gank', BOT_MODE_DESIRE_NONE, 'nearby_enemy')
 	end
 
 	-- If we committed to a gank, REVALIDATE before continuing
@@ -1023,16 +1025,16 @@ function CheckLaneToGank(botPosition)
 			-- Enemy left — cancel the gank, go back to what we were doing
 			laneToGank = nil
 			lastGankDecisionTime = 0
-			return BOT_MODE_DESIRE_NONE
+			return MatchDiagnostics.Score(bot, 'gank', BOT_MODE_DESIRE_NONE, 'target_left')
 		end
-		return BOT_ACTION_DESIRE_VERYHIGH
+		return MatchDiagnostics.Score(bot, 'gank', BOT_ACTION_DESIRE_VERYHIGH, 'committed')
 	end
 
 	-- Cores should NOT gank during laning — they lose too much farm/XP
 	local nPos = J.GetPosition(bot)
 	if J.IsInLaningPhase() then
 		if nPos == 1 or nPos == 2 then
-			return BOT_MODE_DESIRE_NONE
+			return MatchDiagnostics.Score(bot, 'gank', BOT_MODE_DESIRE_NONE, 'core_laning')
 		end
 	end
 
@@ -1044,11 +1046,11 @@ function CheckLaneToGank(botPosition)
 
 	if (DotaTime() - lastGankDecisionTime < gankGapTime and lastGankDecisionTime ~= 0)
 		or botLvlTooLow then
-		return BOT_MODE_DESIRE_NONE
+		return MatchDiagnostics.Score(bot, 'gank', BOT_MODE_DESIRE_NONE, 'cooldown_or_level')
 	end
 
 	if not HasSufficientMana(300) then
-		return BOT_MODE_DESIRE_NONE
+		return MatchDiagnostics.Score(bot, 'gank', BOT_MODE_DESIRE_NONE, 'mana')
 	end
 
 	-- Evaluate each lane for gank viability
@@ -1099,10 +1101,10 @@ function CheckLaneToGank(botPosition)
 	if bestLane then
 		laneToGank = bestLane
 		lastGankDecisionTime = DotaTime()
-		return Clamp(bestDesire, 0, BOT_ACTION_DESIRE_VERYHIGH)
+		return MatchDiagnostics.Score(bot, 'gank', Clamp(bestDesire, 0, BOT_ACTION_DESIRE_VERYHIGH), 'lane_'..tostring(bestLane))
 	end
 
-	return BOT_MODE_DESIRE_NONE
+	return MatchDiagnostics.Score(bot, 'gank', BOT_MODE_DESIRE_NONE, 'no_viable_lane')
 end
 
 function HasSufficientMana(nMana)

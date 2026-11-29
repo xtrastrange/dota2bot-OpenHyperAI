@@ -7,6 +7,7 @@ require "bots.FretBots.Flags"
 require "bots.FretBots.DataTables"
 
 -- local debug flag
+local MatchDiagnostics = require 'bots.FretBots.MatchDiagnostics'
 local thisDebug = false;
 local isDebug = Debug.IsDebug() and thisDebug;
 
@@ -29,6 +30,7 @@ function EntityHurt:OnEntityHurt(event)
 	if victim.stats == nil then return end
 	-- Add damage to the victim's table
 	victim.stats.damageTable[damageType] = victim.stats.damageTable[damageType] + damage
+	pcall(MatchDiagnostics.Damage, victim, attacker, damage)
 	-- Debug Print
 	if isDebug then
 		-- print('Damage Table for ' .. victim.stats.name)

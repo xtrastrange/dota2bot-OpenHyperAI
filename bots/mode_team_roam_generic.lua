@@ -1,3 +1,4 @@
+local MatchDiagnostics = require(GetScriptDirectory()..'/FunLib/match_diagnostics')
 local bot = GetBot()
 local botName = bot:GetUnitName()
 if bot == nil or bot:IsInvulnerable() or not bot:IsHero() or not bot:IsAlive() or not string.find(botName, "hero") or bot:IsIllusion() then return end
@@ -75,6 +76,7 @@ function GetDesire()
     -- if DotaTime() > 30 and cachedVar ~= nil then return cachedVar end
 
     local res = GetDesireHelper()
+    MatchDiagnostics.Score(bot, 'team_roam', res)
     res = CapForLanePush(res)
 
     -- J.Utils.SetCachedVars(cacheKey, res)

@@ -103,6 +103,8 @@ function FretBots:PlayersLoadedTimer()
 		-- Register EntityHurt Listener
 		EntityHurt:RegisterEvents()
 		Modifier:Initialize()
+		local diagOK, diagErr = pcall(function() require('bots.FretBots.MatchDiagnostics').Start() end)
+		if not diagOK then Debug:DiagnosticPrint('OHA_DIAG|0.0.1|INIT_ERROR|'..tostring(diagErr)) end
 		-- Hero Specific extensions - these will stop themselves if they
 		-- determine that they are not enabled
 		-- Disabled until this works

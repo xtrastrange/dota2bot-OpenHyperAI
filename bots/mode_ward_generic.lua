@@ -1,3 +1,4 @@
+local MatchDiagnostics = require(GetScriptDirectory()..'/FunLib/match_diagnostics')
 if GetBot():IsInvulnerable() or not GetBot():IsHero() or not string.find(GetBot():GetUnitName(), "hero") or  GetBot():IsIllusion() then
 	return
 end
@@ -25,6 +26,7 @@ function GetDesire()
 	-- local cachedVar = J.Utils.GetCachedVars(cacheKey, 0.6 * (1 + Customize.ThinkLess))
 	-- if DotaTime() > 30 and cachedVar ~= nil then return cachedVar end
 	local res = GetDesireHelper()
+    MatchDiagnostics.Score(bot, 'ward', res)
 	-- J.Utils.SetCachedVars(cacheKey, res)
 	return RemapValClamped(J.GetHP(bot) * res, 0, 1, BOT_MODE_DESIRE_NONE, res)
 end

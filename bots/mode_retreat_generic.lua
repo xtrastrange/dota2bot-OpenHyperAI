@@ -1,3 +1,4 @@
+local MatchDiagnostics = require(GetScriptDirectory()..'/FunLib/match_diagnostics')
 local X = {}
 
 local J = require(GetScriptDirectory()..'/FunLib/jmz_func')
@@ -122,6 +123,7 @@ function GetDesire()
     -- local cachedVar = J.Utils.GetCachedVars(cacheKey, 0.35 * (1 + Customize.ThinkLess))
     -- if DotaTime() > 30 and cachedVar ~= nil then return cachedVar end
     local res = GetDesireHelper()
+    MatchDiagnostics.Score(bot, 'retreat', res)
     -- J.Utils.SetCachedVars(cacheKey, res)
     return res
 end

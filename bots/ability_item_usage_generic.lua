@@ -1,4 +1,5 @@
 local X = {}
+local MatchDiagnostics = require(GetScriptDirectory()..'/FunLib/match_diagnostics')
 local bot = GetBot()
 local botName = bot:GetUnitName()
 if bot == nil or bot:IsInvulnerable() or not bot:IsHero() or not string.find(botName, "hero") or bot:IsIllusion() then return end
@@ -8389,6 +8390,7 @@ function AbilityUsageThink()
 	if DotaTime() > 30 and (DotaTime() - bot.lastAbilityFrameProcessTime < (bot.frameProcessTime * (1 + Customize.ThinkLess))) and bot.isBear == nil then return end
 	bot.lastAbilityFrameProcessTime = DotaTime()
 	if BotBuild ~= nil and not J.IsNoAbilityIllution(bot) then BotBuild.SkillsComplement() end
+	MatchDiagnostics.Sample(bot, J.GetPosition)
 end
 
 function BuybackUsageThink()
